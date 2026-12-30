@@ -19,7 +19,7 @@
       "hash": "d615919ce2d1472e21ea1c761882cc02d7ba4469"
     },
     "com.ivanmurzak.unity.mcp": {
-      "version": "2.3.0",
+      "version": "2.4.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -29,11 +29,11 @@
       "url": "https://package.openupm.com"
     },
     "com.ivanmurzak.unity.mcp.animation": {
-      "version": "2.1.17",
+      "version": "2.1.18",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.ivanmurzak.unity.mcp": "2.3.0",
+        "com.ivanmurzak.unity.mcp": "2.4.0",
         "com.unity.modules.animation": "1.0.0"
       },
       "url": "https://package.openupm.com"
