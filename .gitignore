@@ -112,3 +112,13 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# AI / MCP / Secrets
+*mcp*.json
+*.env
+.env.*
+*service-account*.json
+
+# Auto-restored Unity-MCP NuGet DLLs
+Assets/Plugins/NuGet/
+Assets/Plugins/NuGet.meta
