@@ -35,11 +35,18 @@ namespace UcieczkaPrzedSesja.Mechanics
             obstaclesLayer = LayerMask.NameToLayer(obstaclesLayerName);
         }
 
-        public void Initialize(Vector2 direction, CoffeeGameplayConfig config, GameObject spawnedPuddlePrefab)
+        public void Initialize(
+            Vector2 direction,
+            CoffeeGameplayConfig config,
+            GameObject spawnedPuddlePrefab,
+            float targetDistanceOverride = -1f)
         {
             travelDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
             speed = config != null ? config.ProjectileSpeed : fallbackSpeed;
-            maxRange = config != null ? config.ProjectileMaxRange : fallbackMaxRange;
+            float configMaxRange = config != null ? config.ProjectileMaxRange : fallbackMaxRange;
+            maxRange = targetDistanceOverride >= 0f
+                ? Mathf.Clamp(targetDistanceOverride, 0.5f, configMaxRange)
+                : configMaxRange;
             puddleLifetime = config != null ? config.PuddleLifetime : fallbackPuddleLifetime;
             puddlePrefab = spawnedPuddlePrefab;
 
@@ -57,6 +64,9 @@ namespace UcieczkaPrzedSesja.Mechanics
 
             if (Vector2.Distance(startPosition, rb.position) >= maxRange)
             {
+                Vector2 landingPoint = startPosition + travelDirection * maxRange;
+                rb.position = landingPoint;
+                transform.position = landingPoint;
                 Shatter();
             }
         }

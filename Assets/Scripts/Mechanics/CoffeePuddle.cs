@@ -14,9 +14,18 @@ namespace UcieczkaPrzedSesja.Mechanics
         [SerializeField] private float minSlipSpeed = 4.5f;
         [SerializeField] private SpriteRenderer visualRenderer;
 
+        [Header("Losowosc wygladu i rozmiaru")]
+        [SerializeField] private Sprite[] puddleVariants;
+        [SerializeField] private bool randomizeFlipX = true;
+        [SerializeField] private bool randomizeFlipY = true;
+        [SerializeField, Min(0.1f)] private float minScaleMultiplier = 0.85f;
+        [SerializeField, Min(0.1f)] private float maxScaleMultiplier = 1.15f;
+
         private float remainingLifetime;
         private float initialAlpha = 1f;
         private bool isActive = true;
+        private bool variationApplied;
+        private Vector3 baseScale = Vector3.one;
 
         public bool IsActive => isActive;
         public float RemainingLifetime => remainingLifetime;
@@ -29,6 +38,9 @@ namespace UcieczkaPrzedSesja.Mechanics
             {
                 visualRenderer = GetComponentInChildren<SpriteRenderer>();
             }
+
+            baseScale = transform.localScale;
+            ApplyRandomVariation();
 
             if (visualRenderer != null)
             {
@@ -43,6 +55,7 @@ namespace UcieczkaPrzedSesja.Mechanics
             defaultLifetime = Mathf.Max(1f, lifetime);
             remainingLifetime = defaultLifetime;
             isActive = true;
+            ApplyRandomVariation();
 
             if (visualRenderer != null)
             {
@@ -50,6 +63,37 @@ namespace UcieczkaPrzedSesja.Mechanics
                 c.a = initialAlpha;
                 visualRenderer.color = c;
             }
+        }
+
+        private void ApplyRandomVariation()
+        {
+            if (variationApplied)
+            {
+                return;
+            }
+
+            variationApplied = true;
+
+            if (visualRenderer != null)
+            {
+                if (puddleVariants != null && puddleVariants.Length > 0)
+                {
+                    Sprite selected = puddleVariants[UnityEngine.Random.Range(0, puddleVariants.Length)];
+                    if (selected != null)
+                    {
+                        visualRenderer.sprite = selected;
+                    }
+                }
+
+                // Odbicia lustrzane bez rotacji, aby zachowac ostry pixel art.
+                visualRenderer.flipX = randomizeFlipX && UnityEngine.Random.value > 0.5f;
+                visualRenderer.flipY = randomizeFlipY && UnityEngine.Random.value > 0.5f;
+            }
+
+            float minMult = Mathf.Min(minScaleMultiplier, maxScaleMultiplier);
+            float maxMult = Mathf.Max(minScaleMultiplier, maxScaleMultiplier);
+            float scaleMult = UnityEngine.Random.Range(minMult, maxMult);
+            transform.localScale = baseScale * scaleMult;
         }
 
         private void Update()

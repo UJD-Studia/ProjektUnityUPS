@@ -39,6 +39,7 @@ namespace UcieczkaPrzedSesja.Player
 
         private Vector2 rawMoveInput;
         private Vector2 aimScreenPosition;
+        private Vector2 aimWorldPosition;
         private CoffeeVendingMachine nearbyVendingMachine;
 
         public Vector2 MoveDirection { get; private set; }
@@ -183,7 +184,8 @@ namespace UcieczkaPrzedSesja.Player
                 aimScreenPosition = aimAction.ReadValue<Vector2>();
                 Vector3 worldMouse = mainCamera.ScreenToWorldPoint(
                     new Vector3(aimScreenPosition.x, aimScreenPosition.y, -mainCamera.transform.position.z));
-                Vector2 delta = (Vector2)worldMouse - rb.position;
+                aimWorldPosition = worldMouse;
+                Vector2 delta = aimWorldPosition - rb.position;
                 if (delta.sqrMagnitude > 0.0001f)
                 {
                     AimDirection = delta.normalized;
@@ -235,11 +237,14 @@ namespace UcieczkaPrzedSesja.Player
             }
 
             Vector3 spawnPos = throwOrigin != null ? throwOrigin.position : transform.position + new Vector3(0f, 0.25f, 0f);
+            float cursorDistance = Vector2.Distance(spawnPos, aimWorldPosition);
+            float clampedDistance = Mathf.Clamp(cursorDistance, 0.5f, config.ProjectileMaxRange);
+
             GameObject projectileObj = Instantiate(coffeeProjectilePrefab, spawnPos, Quaternion.identity);
             CoffeeProjectile projectile = projectileObj.GetComponent<CoffeeProjectile>();
             if (projectile != null)
             {
-                projectile.Initialize(AimDirection, config, coffeePuddlePrefab);
+                projectile.Initialize(AimDirection, config, coffeePuddlePrefab, clampedDistance);
             }
 
             OnThrowCoffee?.Invoke(AimDirection);
