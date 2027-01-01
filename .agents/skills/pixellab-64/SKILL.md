@@ -13,10 +13,23 @@ description: >-
 2. Sprawdź stronę **`05 - Art Style & PixelLab (64x64 3/4 Top-Down)`** w workspace Nuclino (`Game Design Document`), aby utrzymać spójność palety i stylu.
 
 ## Parametry wizualne i techniczne
-- **Rozmiar bazowy**: **`64x64 px`** (`Pixels Per Unit = 64`, `Filter Mode = Point`, `Compression = None`).
+- **Rozmiar bazowy kafelka**: **`64x64 px`** (`Pixels Per Unit = 64`, `Filter Mode = Point`, `Compression = None`). Większe meble proporcjonalnie do wzorca: ławka `96x64 px`, automat/szafka `64x96 px`, plama kawy `128x96 px`.
 - **Rzut**: **`high top-down`** (3/4 RPG View na płaskiej siatce prostokątnej **90°**). Zakaz prawdziwej izometrii i ukośnych ścian 45°.
-- **Czytelność**: wyrazisty ciemny kontur, paleta akademicka UJD (ciepła cegła, lastryko, drewno ławek, niebieskie szafki, żółty stożek latarki, ciemny brąz kawy).
-- **Światła 2D URP**: sprajty są płasko cieniowane pod materiał `Sprite-Lit-Default` (bez wypalonych długich cieni rzucanych przez ostre kierunkowe słońce).
+- **Styl**: czysty, kontrastowy **cartoon pixel art 16/32-bit** z wyraźnym czarnym konturem **1–2 px** (`outline: single color black outline`, `#141414`), płaskim / 2-tonowym cieniowaniem (`flat/basic shading`).
+- **TWARDY ZAKAZ**: brak zaszumionego ditheringu, brak piaskowej/ziarnistej tekstury, brak miękkich gradientów i brak wypalonych długich cieni kierunkowych (sprajty reagują na światła `Light 2D` przez `Sprite-Lit-Default`).
+
+## Oficjalna paleta HEX UJD (wyciągnięta z `key_image_style_reference.jpg`)
+- **Kontur / przekrój ścian**: `#141414` (czysty ciemny kontur 1–2 px), `#1F1E24` (ciemne wnęki)
+- **Podłoga (gładkie chłodnoszare płytki)**: `#928B79` (baza), `#A29B88` (subtelny brzeg), `#7D7768` (równa fuga siatki 2 px)
+- **Ściana frontowa (tynk + cegła)**: `#CDBFAF` (gładki kremowy tynk), `#B8B3B1` (cień tynku), `#B36A46` (jasna cegła), `#9A5139` (bazowa cegła), `#73352F` (cień cegły)
+- **Szafka studencka (nasycony niebieski)**: `#4D7EB7` (światło), `#406DA7` (baza), `#3F6193` (cień), `#142547` (ciemny detal)
+- **Drewno ławek i drzwi**: `#AB774C` (światło), `#A06C41` (ławka baza), `#9A6343` (drzwi baza), `#744937` (cień), `#4B2C25` / `#341913` (rama/nogi)
+- **Automat z kawą / akcenty**: `#694440` / `#836350` (obudowa), `#587296` (niebieski wariant), `#E54848` / `#F5B731` / `#47A856` (kolorowe sloty)
+- **Kawa i znajdźki**: `#342012` (plama kawy), `#D8DAE0` (kartki notatek / biały plakat), `#34415C` (niebieski plakat UJD), `#F9F69E` / `#F2EB9C` (żółta ściąga), `#E6B800` (złoty akcent)
+
+## Wybór narzędzia PixelLab (Sprint 2A+)
+- Preferuj **`create_image_pro`** (lub `create_image_pro_flash` z `palette` HEX) dla mebli, rekwizytów, drzwi i postaci — unikaj zaszumionego `pixflux`.
+- Dla prostych geometrycznych kafelków podłogi i ścian dopuszczalne jest czyste pikselowe wygładzenie na bazie powyższej palety HEX, aby utrzymać idealną bezszwowość i równe linie fugi 2 px.
 
 ## Jednolity standard animacji: 5 kierunków (`5 = 8`)
 - Dla każdej ruchomej postaci (Student, Wykładowcy, Doktorant, Dziekan) generuj **5 kierunków**: **`N`, `NE`, `E`, `SE`, `S`**.

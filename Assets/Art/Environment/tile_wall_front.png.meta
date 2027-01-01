@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: be94f9136bc9c0742af26258f9bc57ea
+guid: 2d5cbf824111a314fa0b896fdc8cef47
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3811581608754799933
-    second: VendingMachine_Placeholder_64_0
+      213: -3230215115023124278
+    second: tile_wall_front_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: VendingMachine_Placeholder_64_0
+      name: tile_wall_front_0
       rect:
         serializedVersion: 2
-        x: 7
+        x: 0
         y: 0
-        width: 50
-        height: 63
+        width: 64
+        height: 64
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3ca12c1b8ba8a1bc0800000000000000
-      internalID: -3811581608754799933
+      spriteID: ac8f2f0a778fb23d0800000000000000
+      internalID: -3230215115023124278
       vertices: []
       indices: 
       edges: []

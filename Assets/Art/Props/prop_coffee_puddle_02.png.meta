@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 7391e88d7d32fa34c82e7f7350b8381f
+guid: 523431e4a09d4834bb6cb47660b9ae08
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6239927990441182364
-    second: Wall_Placeholder_64_0
+      213: -8694790546218977411
+    second: prop_coffee_puddle_02_0
+  - first:
+      213: -522770091173411446
+    second: prop_coffee_puddle_02_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +118,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wall_Placeholder_64_0
+      name: prop_coffee_puddle_02_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 64
+        x: 11
+        y: 7
+        width: 106
+        height: 82
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +133,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c94834e527da89650800000000000000
-      internalID: 6239927990441182364
+      spriteID: d777130b016e55780800000000000000
+      internalID: -8694790546218977411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_coffee_puddle_02_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 5
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8509603f5fbeb8f0800000000000000
+      internalID: -522770091173411446
       vertices: []
       indices: 
       edges: []

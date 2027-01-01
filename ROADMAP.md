@@ -41,8 +41,8 @@
   - [ ] Student (arkusze `*_sheet.png`).
   - [ ] Archetyp Wykładowcy 1 (wolny patrolujący) i Archetyp 2 (szybki Doktorant).
   - [ ] Boss: Dziekan.
-- [ ] Kafelki UJD (podłoga, ściany frontowe 90°, ściany pionowe z grubością, drzwi, tabliczki, plakaty „UJD Sesja Zimowa 2026”).
-- [ ] Meble i rekwizyty (`Props`): ławki, biurka, szafki, krzesła obrotowe, automat z kawą, kubek, plama kawy, notatki, ściągi, kosze.
+- [x] Kafelki UJD (podłoga, ściany frontowe 90°, ściany pionowe z grubością, drzwi, tabliczki, plakaty „UJD Sesja Zimowa 2026”).
+- [x] Meble i rekwizyty (`Props`): ławki, biurka, szafki, krzesła obrotowe, automat z kawą, kubek, plama kawy, notatki, ściągi, kosze.
 - [ ] Automatyczna budowa `2D Simple Directional Blend Trees` i kontrolerów `Animator` (`Unity-AI-Animation`).
 - [ ] Systemy cząsteczkowe: para znad kawy, rozbryzg kubka, drobiny papieru, efekt przedawkowania/stresu.
 - [ ] Efekty dźwiękowe z ElevenLabs MCP (kroki, rzut i tłuczenie kubka, poślizg, alarm wykrycia, wydanie kawy z automatu, wpis oceny, zebranie notatki/ściągi).
