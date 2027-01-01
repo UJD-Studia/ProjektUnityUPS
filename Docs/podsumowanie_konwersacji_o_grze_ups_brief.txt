@@ -1,0 +1,166 @@
+## 1. Kontekst projektu i wymagania uczelniane
+
+* **Przedmiot i uczelnia:** Programowanie gier komputerowych (kod: `07-1-1-05-IO-PGK-L`), Uniwersytet Jana Długosza w Częstochowie (UJD), Wydział Nauk Ścisłych, Przyrodniczych i Technicznych, semestr zimowy 2026/2027 (okres: 2026-10-01 do 2027-01-26, laboratorium 30 h, 3.00 ECTS, zaliczenie na ocenę na podstawie projektu i aktywności).
+* **Prowadzący:** mgr Marcin Puchalski.
+* **Status prac:** Zarys gry z briefu został zaakceptowany przez prowadzącego. Obecny etap to równoległe rozpoczęcie dokumentacji Game Design Document (GDD) oraz pierwszych prac prototypowych w silniku Unity.
+* **Wymagane systemy techniczne (sylabus):**
+* Projekt gry 2D lub 3D w wybranym silniku (literatura przedmiotu opiera się na Unity i języku C#).
+* Obsługa wejścia użytkownika, główna pętla gry i organizacja obiektów.
+* Fizyka oraz detekcja kolizji.
+* Animacja poklatkowa oraz efekty cząsteczkowe.
+* Obsługa dźwięku.
+* Podstawy sztucznej inteligencji (AI).
+* Animacja szkieletowa (rigging) - **ważna korekta od prowadzącego:** prowadzący stwierdził na zajęciach, że w 2D top-down (gdy nie jest to gra 3D) rigging postaci nie ma sensu, bo go nie widać. Ustalono, że nie wdrażamy kości na siłę dla zwykłych sprajtów Pixel Art (patrz sekcja 6).
+
+
+
+
+
+---
+
+## 2. Zespół i podział odpowiedzialności
+
+Projekt realizowany jest w zespole dwuosobowym:
+
+* **Patryk Komór (Programista Główny, Architekt AI i Fizyki):**
+* Architektura i główna pętla gry: `GameManager`, zarządzanie stanami gry (menu, rozgrywka, pauza, wygrana, przegrana), obsługa wejścia gracza i zegara poziomu.
+* Sztuczna inteligencja (AI): maszyna stanów wykładowców (patrol, wykrycie w stożku wzroku FoV, pościg z omijaniem przeszkód przez A* / NavMesh 2D, poślizg/ogłuszenie).
+* Fizyka i kolizje: sterowanie ruchem w 2D, przesuwanie ciężkich mebli, mechanika rzutu kubkiem, strefy zerowego tarcia (plama kawy), wektory poślizgu i odbić od ścian.
+* System zapisu i punktacji: lokalna tablica wyników ("Lista Stypendialna") zapisywana na dysku (np. plik JSON).
+
+
+* **Artur Zatoń (Level Designer, Grafik 2D i Technik Audio):**
+* Projektowanie poziomów (Level Design): budowa pięter uczelni w systemie `Tilemap` (korytarze, sale, laboratoria, dziekanat), rozmieszczanie przeszkód fizycznych i znajdziek.
+* Oprawa graficzna i animacje: przygotowanie/adaptacja arkuszy grafik (Sprite Sheets) w stylu 2D Pixel Art, animacje poklatkowe postaci i obiektów oraz ewentualny opcjonalny rigging 2D.
+* Efekty wizualne i UI: konfiguracja systemów cząsteczkowych (rozbryzg i para kawy, efekt stresu, drobiny papieru) oraz interfejsu HUD.
+* Audio: dobór i integracja efektów dźwiękowych (kroki, rzut i tłuczenie kubka, poślizg, alarm wykrycia) oraz dynamicznej ścieżki dźwiękowej w tle.
+
+
+
+---
+
+## 3. Koncepcja gry, rozgrywka i struktura poziomów
+
+* **Roboczy tytuł:** Ucieczka przed Sesją.
+* **Gatunek i tryb:** Zręcznościowa gra akcji 2D z elementami skradanki (Action / Stealth-Survival), Singleplayer, 100% Offline.
+* **Założenie fabularne:** Gracz wciela się w studenta UJD, który zaspał na ostatni dzień sesji zimowej. Musi przebiec przez kolejne piętra budynku uczelni, skompletować brakujące notatki i dotrzeć do dziekanatu przed zamknięciem systemu USOS, unikając patrolujących korytarze wykładowców próbujących wręczyć mu "warunek".
+* **Pętla rozgrywki (Core Loop):**
+* Każdy poziom ma limit czasowy (np. 3 minuty do zamknięcia USOS/dziekanatu).
+* Cel główny: odnalezienie i zebranie określonej liczby **Notatek / Wpisów** (np. 5 sztuk na piętro) rozrzuconych w salach i na korytarzach.
+* Po zebraniu kompletu otwierają się drzwi do **Dziekanatu** stanowiące wyjście z poziomu i odblokowujące kolejne piętro.
+* Przedmioty dodatkowe: **Kubki z kawą** (zasób do mechaniki kofeinowej) oraz opcjonalne **Ściągi** (dodatkowe punkty do rankingu).
+* Zagrożenie (AI): Wykładowcy patrolują korytarze z widocznym stożkiem wzroku (Field of View). Wykrycie studenta uruchamia pościg; złapanie oznacza utratę życia/szansy i konieczność powtórzenia etapu.
+
+
+* **Struktura poziomów (3 do 5 zamkniętych pięter, szacowany czas przejścia 15-30 min):**
+1. **Poziom 1 (Parter - Szatnia i Bufet):** Mała mapa wprowadzająca w sterowanie, zbieranie notatek i unikanie jednego powolnego wykładowcy.
+2. **Poziom 2 (1. Piętro - Laboratoria Komputerowe):** Wąskie korytarze z dużą liczbą biurek, szafek i krzeseł obrotowych do przesuwania i barykadowania drogi.
+3. **Poziom 3 (2. Piętro - Aula Wykładowa i Gabinet Dziekana):** Rozbudowany układ z kilkoma typami AI (np. szybki doktorant) oraz Dziekanem w roli Bossa pilnującego wyjścia.
+4. *(Opcjonalne rozszerzenie do 5 pięter, zależnie od czasu realizacji).*
+
+
+* **Ranking offline ("Lista Stypendialna"):** Lokalna tabela wyników zapisywana na dysku. Punkty naliczane na podstawie pozostałego czasu, liczby zebranych Ściąg oraz bonusu za niezłapanie. Gracz wpisuje swój nick lub numer albumu na ekranie podsumowania.
+
+---
+
+## 4. Unikalna mechanika: Gospodarka Kofeinowa i Fizyka Poślizgu
+
+Gracz nie posiada klasycznej broni. Każdy zebrany kubek z gorącą kawą można wykorzystać na jeden z dwóch wykluczających się sposobów, co wymusza decyzje taktyczne:
+
+1. **Wypicie kawy (Wzmocnienie fizyczne i pęd):**
+* Na kilka sekund zwiększa prędkość biegu studenta oraz nadaje mu "siłę fizyczną" pozwalającą taranować i przesuwać ciężkie obiekty na korytarzu (szafki, ławki, krzesła na kółkach), aby fizycznie barykadować przejścia goniącym wykładowcom.
+* **Koszt / Ryzyko (Przedawkowanie kofeiny):** Zbyt częste picie kawy w krótkim czasie podnosi pasek stresu, wywołuje drżenie kamery/ekranu i zmniejsza precyzję sterowania na zakrętach.
+
+
+2. **Rzut kubkiem (Pułapka fizyczna - zmiana tarcia podłoża):**
+* Gracz rzuca kubkiem przed siebie lub za siebie (fizyka pocisku i kolizja).
+* W miejscu rozbicia powstaje parująca plama kawy (efekty cząsteczkowe rozbryzgu i pary), która lokalnie zeruje lub drastycznie obniża tarcie podłoża (`PhysicsMaterial2D` / modyfikacja ruchu w triggerze).
+* Wykładowca wbiegający w plamę traci przyczepność i sterowność, wpadając w niekontrolowany poślizg zgodny z wektorem pędu. Rykoszetuje od ścian lub uderza w meble, co skutkuje jego chwilowym ogłuszeniem (stan w maszynie stanów AI).
+
+
+
+---
+
+## 5. Kierunek artystyczny, perspektywa i UI
+
+* **Styl graficzny:** 2D Pixel Art (docelowa siatka kafelków np. 32x32 lub 64x64 px).
+* **Finalnie ustalona perspektywa:** **Widok 3/4 Top-Down (RPG View / pionowy Cabinet Projection na kwadratowej siatce)**.
+* **Ściany i podłoga:** Wyłącznie płaska, prostokątna siatka pod kątem 90 stopni (`Rectangular Tilemap`). Kategorycznie odrzucono prawdziwą izometrię oraz ukośne ściany boczne pod kątem 45 stopni (widoczne we wcześniejszym koncepcie), aby uniknąć skomplikowanych kolizji wielokątnych.
+
+
+* **Ściany poziome (lewo-prawo):** Pokazują pełny front (elewację), na którym wiszą dekoracje (plakaty UJD, tablice ogłoszeń, tabliczki sal) i znajdują się drzwi widoczne od przodu.
+* **Ściany pionowe (góra-dół):** Pokazują górną krawędź/grubość muru. Przejścia boczne do pokoi (lewo-prawo) są jak najbardziej możliwe i realizowane jako przerwa w pionowym murze (1-2 kafelki) z progiem na podłodze, futryną oraz opcjonalnym wąskim skrzydłem drzwi obracającym się o 90 stopni do wnętrza lub otwierającym automatycznie.
+* **Postacie i meble:** Rysowane w rzucie 3/4 (widoczna cała sylwetka od stóp do głów oraz fronty szafek, ławek i automatów).
+
+
+
+
+* **Elementy HUD (z wygenerowanych wizualizacji):**
+* Licznik zebranych notatek (`NOTATKI: 3/5`),
+* Licznik posiadanej kawy (`KAWA: 2`),
+* Pasek stresu (`STRES`),
+* Zegar odliczający (`CZAS DO USOS: 02:45`),
+* Licznik punktów (`PUNKTY: 1250`).
+
+
+* **Gry referencyjne (z briefu):**
+* *Hotline Miami* (dynamika ruchu, czytelność układu zamkniętych pomieszczeń i korytarzy, obserwacja przestrzeni za drzwiami).
+* *Enter the Gungeon* (styl 2D Pixel Art, animacje poklatkowe, efekty cząsteczkowe, interaktywne meble do tworzenia osłon/barykad).
+* *Monaco: What's Yours Is Mine* (mechaniki skradania, stożki wzroku strażników, zbieranie obiektów pod presją czasu, reakcje AI).
+
+
+* **Strategia pozyskiwania grafik:** Odrzucono generowanie całych gotowych plansz przez AI (brak powtarzalności siatki i skali). Rekomendowane podejście to gotowe darmowe/tanie paczki kafelków Pixel Art (itch.io: `Modern Interiors`, `Top-Down Pixel Art School`, `LPC`; OpenGameArt.org; Unity Asset Store) modyfikowane i uzupełniane o własne detale (plakaty UJD, plamy kawy, postacie) w narzędziach **Aseprite**, **LibreSprite**, **Pyxel Edit** lub **Piskel**.
+
+---
+
+## 6. Architektura techniczna w Unity i standardy pracy w repozytorium
+
+* **Konfiguracja silnika:** Szablon **Universal 2D (URP)**, język **C#**.
+* **Praca z Gitem (zespół 2-osobowy):**
+* Obowiązkowy `.gitignore` skonfigurowany pod Unity.
+* Zakaz jednoczesnej edycji tej samej sceny `.unity` przez obie osoby. Podział na osobne sceny robocze (np. `Patryk_Sandbox.unity` do kodu/fizyki/AI oraz `Artur_LevelTest.unity` do kafelków/grafiki) i integrowanie pracy przez **Prefaby**.
+
+
+* **Kolejność wdrożenia (Greyboxing first):**
+* Najpierw budowa małego pokoju testowego na prostych figurach (kwadraty/kółka) w celu przetestowania szerokości korytarzy, ruchu, rzutów, poślizgu i AI. Dopiero po zbalansowaniu fizyki budowa docelowych poziomów na kafelkach.
+
+
+* **Kluczowe ustawienia fizyki i renderowania dla widoku 3/4:**
+* **Brak grawitacji pionowej:** Wszystkie komponenty `Rigidbody2D` postaci i przesuwanych obiektów muszą mieć `Gravity Scale = 0`.
+* **Sortowanie głębi (Depth Sorting):** W `Project Settings -> Graphics` / *Renderer 2D (URP)* ustawić `Transparency Sort Mode = Custom Axis` z wartościami `X: 0, Y: 1, Z: 0`, aby obiekty niżej na ekranie naturalnie zasłaniały obiekty stojące za nimi.
+* **Kolizje mebli w 3/4:** Komponent `BoxCollider2D` na meblach (szafkach, automatach, ławkach) musi obejmować wyłącznie dolną podstawę styku z podłogą (ok. 15-20% wysokości grafiki), dzięki czemu postać może podchodzić blisko od dołu i chować się za górną krawędzią mebla od góry.
+
+
+* **Struktura warstw mapy (`Grid` i oddzielne `Tilemap` od spodu do góry):**
+1. `Podloga` (Sorting Layer: `Ground`, brak kolizji).
+2. `Sciany_Struktura` (Sorting Layer: `Walls`, komponenty: `Tilemap Collider 2D`, `Composite Collider 2D` oraz `Rigidbody2D` ustawiony na `Static`).
+3. `Sciany_Dekoracje` (Sorting Layer: `Walls_Decor`, brak kolizji; plakaty, obrazy, tabliczki sal i gaśnice nakładane jako osobne płaskie sprity na neutralną ścianę, a nie wtapiane w kafelki).
+4. `Meble_I_Przeszkody` (Sorting Layer: `Props`, osobne Prefaby z `BoxCollider2D` u podstawy; obiekty przesuwane dodatkowo z dynamicznym `Rigidbody2D`).
+
+
+* **Strategia animacji (kompromis między sylabusem a uwagą prowadzącego):**
+* **Podstawa (Pixel Art):** Animacja poklatkowa (Sprite Sheets, np. 2 klatki idle + 4-8 klatek biegu) dla studenta, zwykłych wykładowców i obiektów otoczenia, aby uniknąć przekoszenia pikseli przy rotacji kości.
+* **Opcjonalny rigging 2D (tylko tam, gdzie ma sens techniczny):**
+1. Wielosegmentowe mechaniczne ramiona Bossa ("Cyber-Dziekan" / "Automat Egzaminacyjny") sterowane przez 2D IK (Inverse Kinematics).
+2. Pojedyncza obracana kość ramienia z latarką lub kamery CCTV z podpiętym stożkiem wzroku obracanym proceduralnie w C#.
+3. Duży, rysowany w wyższej rozdzielczości portret Dziekana na ekranie Menu Głównego lub Game Over ("Warunek!").
+
+
+
+
+
+---
+
+## 7. Dokumentacja Game Design Document (GDD)
+
+* **Narzędzie:** **Nuclino.com** (obsługa Markdown, linkowanie podstron przez `@`, konieczność zaproszenia prowadzącego do edycji).
+
+
+* **Model pracy:** Żywy dokument rozwijany iteracyjnie wraz z postępami w Unity (szkielet na bazie briefu, rozbudowywany o konkretne wartości liczbowe po testach prototypu).
+* **Zaplanowana struktura podstron GDD:**
+1. **Koncepcja i Podsumowanie (Overview):** Opis z briefu, gatunek, platforma, Core Loop.
+2. **Mechaniki Gracza i Fizyka:** Sterowanie, prędkości, konkretne parametry liczbowe Gospodarki Kofeinowej (czas trwania boosta, progi stresu, współczynniki tarcia i czasu ogłuszenia).
+3. **Sztuczna Inteligencja (Przeciwnicy):** Maszyna stanów wykładowców (Patrol, Wykrycie, Pościg, Poślizg/Ogłuszenie), parametry FoV i nawigacji.
+4. **Projekt Poziomów (Level Design):** Szkice pięter, lista interaktywnych mebli, warunki otwarcia Dziekanatu.
+5. **Grafika i Animacje (Art Bible):** Rozdzielczość kafelków, paleta, perspektywa 3/4, podział animacji poklatkowych i ewentualnego riggingu.
+6. **Interfejs (UI) oraz Audio:** Układ HUD, specyfikacja lokalnego rankingu, lista efektów dźwiękowych i muzyki.
