@@ -36,14 +36,14 @@
 ---
 
 ## Faza 2: Fabryka Assetów i Audio
-- [ ] Uzupełnienie strony `05 - Art Style & PixelLab` w Nuclino o paletę kolorów, listy assetów i karty referencyjne.
-- [ ] Spójne sprajty 64x64 z PixelLab MCP (wzorzec: `Docs/ArtReference/key_image_style_reference.jpg`, jednolity standard 5 kierunków `5 = 8` dla `Idle`, `Run`, `Throw`, `Grab/Catch`, `Slip`):
-  - [ ] Student (arkusze `*_sheet.png`).
-  - [ ] Archetyp Wykładowcy 1 (wolny patrolujący) i Archetyp 2 (szybki Doktorant).
-  - [ ] Boss: Dziekan.
+- [x] Uzupełnienie strony `05 - Art Style & PixelLab` w Nuclino o paletę kolorów, listy assetów i karty referencyjne.
+- [x] Spójne sprajty 64x64 z PixelLab MCP (wzorzec: `Docs/ArtReference/key_image_style_reference.jpg`, jednolity standard 5 kierunków `5 = 8` dla `Idle`, `Run`/`Walk`, `Throw`, `Slip`):
+  - [x] Student (arkusze `*_sheet.png`: `idle`, `run`, `throw`).
+  - [x] Wykładowca Patrolujący i Wykładowca Srogi (arkusze `*_sheet.png`: `idle`, `walk`, `slip`).
+  - [x] Boss: Dziekan (arkusze `*_sheet.png`: `idle`, `walk`, `slip`).
 - [x] Kafelki UJD (podłoga, ściany frontowe 90°, ściany pionowe z grubością, drzwi, tabliczki, plakaty „UJD Sesja Zimowa 2026”).
 - [x] Meble i rekwizyty (`Props`): ławki, biurka, szafki, krzesła obrotowe, automat z kawą, kubek, plama kawy, notatki, ściągi, kosze.
-- [ ] Automatyczna budowa `2D Simple Directional Blend Trees` i kontrolerów `Animator` (`Unity-AI-Animation`).
+- [x] Automatyczna budowa `2D Simple Directional Blend Trees` i kontrolerów `Animator` (`Student`, `LecturerPatrol`, `LecturerStrict`, `DeanBoss` + `StudentAnimatorView.cs`).
 - [ ] Systemy cząsteczkowe: para znad kawy, rozbryzg kubka, drobiny papieru, efekt przedawkowania/stresu.
 - [ ] Efekty dźwiękowe z ElevenLabs MCP (kroki, rzut i tłuczenie kubka, poślizg, alarm wykrycia, wydanie kawy z automatu, wpis oceny, zebranie notatki/ściągi).
 - [ ] Dynamiczna muzyka tła reagująca na stan pościgu / presję czasu USOS.
