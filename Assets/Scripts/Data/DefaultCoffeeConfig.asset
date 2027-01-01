@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b1ebc69fa129548a905e227252b638, type: 3}
+  m_Name: DefaultCoffeeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UcieczkaPrzedSesja.Data.CoffeeGameplayConfig
+  baseMoveSpeed: 4.2
+  coffeeSpeedMultiplier: 1.55
+  coffeeBoostDuration: 3.5
+  normalTurnAcceleration: 25
+  startingCoffee: 1
+  maxCoffee: 3
+  unusedCoffeeBonus: 50
+  projectileSpeed: 11
+  projectileMaxRange: 5.5
+  puddleLifetime: 10
+  maxStress: 100
+  stressPerCoffee: 35
+  stressDecayPerSecond: 8
+  overdoseStressThreshold: 75
+  overdoseTurnDrag: 4.5
+  overdoseShakeForce: 0.35
+  overdoseShakeInterval: 0.35
+  boostPushSpeed: 5.5
+  pushableNormalMass: 1000
+  pushableBoostMass: 2.5
+  vendingBrewDuration: 1.5
+  vendingDefaultStock: 3

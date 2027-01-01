@@ -18,12 +18,12 @@
 ---
 
 ## Faza 1: Greybox Core Loop (`Sandbox_Mechanics.unity`)
-- [ ] Ruch 8-kierunkowy Studenta (`WASD`/strzałki, New Input System, `Rigidbody2D` z `Gravity Scale = 0`) + celowanie kursorem myszy 360° (niezależne od kierunku biegu).
-- [ ] Gospodarka Kofeinowa — `ScriptableObject` z parametrami balansu (`maxCoffee = 3`, start z `1` kubkiem, bonus `+50 pkt`/kubek).
-- [ ] Automatyczne zbieranie luźnych kubków kawy przez kolider `Is Trigger`.
-- [ ] Interaktywne automaty z kawą (`E`, ograniczony zapas `2–3` kubki na automat, krótki czas wydania).
-- [ ] Wypicie kawy (`PPM` lub `Spacja`): boost prędkości + taranowanie `Furniture_Pushable` + wzrost paska Stresu i `Cinemachine Impulse` (efekt przedawkowania).
-- [ ] Rzut kubkiem (`LPM` w stronę kursora): pocisk + rozbicie -> `CoffeePuddle` (strefa zerowego tarcia).
+- [x] Ruch 8-kierunkowy Studenta (`WASD`/strzałki, New Input System, `Rigidbody2D` z `Gravity Scale = 0`) + celowanie kursorem myszy 360° (niezależne od kierunku biegu).
+- [x] Gospodarka Kofeinowa — `ScriptableObject` z parametrami balansu (`maxCoffee = 3`, start z `1` kubkiem, bonus `+50 pkt`/kubek).
+- [x] Automatyczne zbieranie luźnych kubków kawy przez kolider `Is Trigger`.
+- [x] Interaktywne automaty z kawą (`E`, ograniczony zapas `2–3` kubki na automat, krótki czas wydania).
+- [x] Wypicie kawy (`PPM` lub `Spacja`): boost prędkości + taranowanie `Furniture_Pushable` + wzrost paska Stresu i `Cinemachine Impulse` (efekt przedawkowania).
+- [x] Rzut kubkiem (`LPM` w stronę kursora): pocisk + rozbicie -> `CoffeePuddle` (strefa zerowego tarcia).
 - [ ] AI Wykładowcy — Maszyna Stanów (FSM): `Patrol`, `Investigate`, `Chase`, `Slipping`, `Stunned`, `GradingCooldown`.
 - [ ] `VisionCone2D` z raycastem na warstwie `Obstacles` oraz nawigacja `NavMeshPlus` 2D.
 - [ ] Fizyka poślizgu wykładowcy na `CoffeePuddle`: utrata przyczepności, wektor pędu, odbicie od ściany/mebla -> ogłuszenie (`Stunned`).
