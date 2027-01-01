@@ -18,6 +18,7 @@
   - Nie modyfikuj ani nie usuwaj istniejących reguł w `.gitattributes`.
   - Przed dodaniem nowego ciężkiego formatu binarnego spoza listy dodaj go przez `git lfs track`.
   - Nie commituj odrzuconych, roboczych iteracji grafik i audio, aby oszczędzać darmowy limit miejsca i transferu Git LFS na GitHubie.
+- **GitHub CLI (`gh`) i Releases**: po uzyskaniu wyraźnej akceptacji użytkownika na publikację zmian zawsze używaj `gh` (`git push` -> `gh pr create --fill` -> `gh pr merge --merge --delete-branch` -> powrót na zaktualizowany `main`). Codzienną pracę prowadzimy wyłącznie przez branche i PR; GitHub Releases (`gh release create` z buildem `.zip`) tworzymy dopiero na prośbę użytkownika dla grywalnych kamieni milowych (`v0.9.0-beta` po Fazie 3 oraz finalny `v1.0.0` w Fazie 5).
 
 ## 3. Sterowanie, Gospodarka Kofeinowa i warunki przegranej
 - **Sterowanie** (New Input System):
