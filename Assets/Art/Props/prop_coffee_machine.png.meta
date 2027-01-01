@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 26e31b1112d4df24697dd7eadc8d9321
+guid: b8373f8dfd5a9174a8ce93c19a963e9c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6576908187838879532
-    second: CoffeeCup_Placeholder_64_0
+      213: 1928617637483413040
+    second: prop_coffee_machine_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CoffeeCup_Placeholder_64_0
+      name: prop_coffee_machine_0
       rect:
         serializedVersion: 2
-        x: 17
+        x: 10
         y: 3
-        width: 30
-        height: 38
+        width: 43
+        height: 58
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4d8618f59d02ab4a0800000000000000
-      internalID: -6576908187838879532
+      spriteID: 03e70c5e583d3ca10800000000000000
+      internalID: 1928617637483413040
       vertices: []
       indices: 
       edges: []
