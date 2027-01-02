@@ -54,7 +54,7 @@
 - **Perspektywa**: widok **3/4 Top-Down** na płaskiej siatce prostokątnej **90°** (zakaz prawdziwej izometrii i ukośnych ścian 45°).
 - **Parametry sprajtów**: baza **`64x64 px`**, `Pixels Per Unit = 64`, `Filter Mode = Point (no filter)`, `Compression = None`, `Sprite Pivot = Bottom (0.5, 0)`, `Sprite Sort Point = Pivot`, materiał **`Sprite-Lit-Default`** (reakcja na światła 2D URP).
 - **Y-Sorting (2D Renderer URP)**: `Transparency Sort Mode = Custom Axis (0, 1, 0)`.
-- **Sorting Layers** (od spodu): `Default`, `Ground`, `Walls`, `Walls_Decor`, `Puddles`, `Props`, `Effects`, `UI_World`.
+- **Sorting Layers** (od spodu): `Default`, `Ground`, `Puddles`, `Walls`, `Walls_Decor`, `Props`, `Walls_Top`, `Effects`, `UI_World` (`tile_wall_front` na `Walls`, górne nakładki `tile_wall_front_top` i dolne narożniki na `Walls_Top` bez kolidera na górnym czarnym daszku).
 - **Kolidery 3/4**: `BoxCollider2D` / `CapsuleCollider2D` postaci i mebli wyłącznie na **dolnych 15–20% wysokości** (u podstawy/stóp), aby postać mogła chować się za meblami od góry.
 - **Ciemny poziom (Poziom 2 — awaria zasilania)**:
   - Niskie `Global Light 2D`.
@@ -73,6 +73,7 @@
 - **`cua-driver`**: wyłącznie do celowanych wizualnych testów QA (zrzuty Game View, weryfikacja Y-Sortingu, świateł 2D i HUD) lub zewnętrznych okien bez MCP (LDtk, przeglądarka). Jest zgoda na chwilowe przejęcie fokusu okna Unity i krótkie serie testowe w Play Mode.
   - **BEZWZGLĘDNY ZAKAZ** klikania i obsługiwania okna samego Antigravity oraz otwierania nowych konwersacji przez `cua-driver`.
 - **Walidacja po każdym zadaniu**: test Pass/Fail (`0` błędów kompilacji i `0` błędów w konsoli Unity) oraz aktualizacja `STATUS.md` i `ROADMAP.md`.
+- **Automatyczne QA wizualno-kolizyjne (`Unity CLI` + `cua-driver`)**: przy każdym sprincie zmieniającym scenę, kolizje, warstwy lub mechaniki ruchu agent **MUSI** przed zgłoszeniem gotowości przejść w Play Mode (przez `Unity CLI` lub tymczasowy skrypt testowy usuwany przed commitem) po kluczowych punktach kolizji (wszystkie 4 ściany, przód i tył przeszkód, interakcje), zrobić zrzuty `cua-driver` / `capture game_view` w tych punktach i krytycznie sprawdzić je pod kątem clippingu, sortowania warstw oraz nachodzenia grafik.
 - **Debugowanie oparte na faktach**: najpierw odczytaj pełny log z konsoli Unity lub stan obiektu przez `unity-mcp` / `Unity CLI`, postaw jedną konkretną hipotezę, wprowadź minimalną poprawkę i zweryfikuj ponownym testem — zamiast zgadywać i przepisywać całe klasy.
 - **Nuclino MCP (tekst i pliki binarne)**: aktualizuj maksymalnie `1` stronę na pojedyncze wywołanie (`update_item` dla pełnej treści/tytułu lub `edit_item_content` dla drobnych poprawek), używając zwięzłego i czystego Markdownu. Do przesyłania lokalnych plików/obrazków z dysku (w tym przyszłych zrzutów QA) **ZAWSZE** używaj oficjalnego 2-etapowego przepływu bez Base64 w JSON: `create_file_upload` -> bezpośredni binarny upload z dysku w terminalu (`curl.exe` lub PowerShell) -> `complete_file_upload`. Narzędzia `upload_file` używaj wyłącznie dla publicznych adresów URL.
 - **Unity 6.7 LTS (`NoAutoStaticsCleanup`)**: w klasach posiadających pola statyczne dodawaj atrybut `[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]` (lub unikaj zbędnych pól statycznych), aby utrzymywać `0` ostrzeżeń `UAL0010` / `UAL0013`.

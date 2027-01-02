@@ -37,13 +37,15 @@ namespace UcieczkaPrzedSesja.EditorTools
         };
 
         // Kolejność od spodu (najbliżej tła) do góry (najbliżej kamery).
+        // Puddles muszą być POD Walls, aby rozlana kawa nigdy nie rysowała się na ścianach.
         private static readonly string[] RequiredSortingLayers =
         {
             "Ground",
+            "Puddles",
             "Walls",
             "Walls_Decor",
-            "Puddles",
             "Props",
+            "Walls_Top",
             "Effects",
             "UI_World"
         };

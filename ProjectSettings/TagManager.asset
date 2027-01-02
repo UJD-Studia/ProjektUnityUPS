@@ -44,17 +44,20 @@ TagManager:
   - name: Ground
     uniqueID: 1001
     locked: 0
+  - name: Puddles
+    uniqueID: 1004
+    locked: 0
   - name: Walls
     uniqueID: 1002
     locked: 0
   - name: Walls_Decor
     uniqueID: 1003
     locked: 0
-  - name: Puddles
-    uniqueID: 1004
-    locked: 0
   - name: Props
     uniqueID: 1005
+    locked: 0
+  - name: Walls_Top
+    uniqueID: 1008
     locked: 0
   - name: Effects
     uniqueID: 1006
