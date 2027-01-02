@@ -29,6 +29,10 @@ description: >-
 
 ## Wybór narzędzia PixelLab (Sprint 2A+)
 - Preferuj **`create_image_pro`** (lub `create_image_pro_flash` z `palette` HEX) dla mebli, rekwizytów, drzwi i postaci — unikaj zaszumionego `pixflux`.
+- Dla postaci używaj **`create_character_pro_flash`** (`64x64`, `view: "low top-down"`, `template_id: "mannequin"`) i **`animate_character`** wyłącznie dla 5 kierunków (`south`, `south-east`, `east`, `north-east`, `north`).
+- **Obrazy referencyjne (PixelLab API v2)**:
+  - **NIE podawaj** całego, przeskalowanego `key_image_style_reference.jpg` jako `style_image` (upscalowany pixel art psuje siatkę pikseli).
+  - Wytnij mały kadr pojedynczej postaci do `%TEMP%\ups_refs` i przepuść go przez **`unzoom_image`** (lub użyj natywnego sprajta kotwicy, np. `south` Studenta) — wynik `unzoom_image` jest nieprzezroczysty (białe tło), więc sprawdź wymiary/alfę oraz ustaw **`style_options: { color_palette: false }`** wraz z jawną paletą HEX, gdy wycinek ma tło lub inne kolory.
 - Dla prostych geometrycznych kafelków podłogi i ścian dopuszczalne jest czyste pikselowe wygładzenie na bazie powyższej palety HEX, aby utrzymać idealną bezszwowość i równe linie fugi 2 px.
 
 ## Jednolity standard animacji: 5 kierunków (`5 = 8`)
