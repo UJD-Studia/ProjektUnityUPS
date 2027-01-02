@@ -87,7 +87,17 @@ namespace UcieczkaPrzedSesja.Mechanics
 
                 // Odbicia lustrzane bez rotacji, aby zachowac ostry pixel art.
                 visualRenderer.flipX = randomizeFlipX && UnityEngine.Random.value > 0.5f;
-                visualRenderer.flipY = randomizeFlipY && UnityEngine.Random.value > 0.5f;
+                bool doFlipY = randomizeFlipY && UnityEngine.Random.value > 0.5f;
+                visualRenderer.flipY = doFlipY;
+
+                // Przy Pivot = Bottom (0.5, 0) flipY rysuje sprajt w dol od pivota,
+                // wiec odwracamy znak localPosition.y, aby wizual zawsze byl wycentrowany na (0, 0).
+                Vector3 visualLocalPos = visualRenderer.transform.localPosition;
+                float halfHeightOffset = Mathf.Abs(visualLocalPos.y);
+                visualRenderer.transform.localPosition = new Vector3(
+                    visualLocalPos.x,
+                    doFlipY ? halfHeightOffset : -halfHeightOffset,
+                    visualLocalPos.z);
             }
 
             float minMult = Mathf.Min(minScaleMultiplier, maxScaleMultiplier);

@@ -41,8 +41,8 @@
   - [x] Student (arkusze `*_sheet.png`: `idle`, `run`, `throw`).
   - [x] Wykładowca Patrolujący i Wykładowca Srogi (arkusze `*_sheet.png`: `idle`, `walk`, `slip`).
   - [x] Boss: Dziekan (arkusze `*_sheet.png`: `idle`, `walk`, `slip`).
-- [x] Kafelki UJD (podłoga, ściany frontowe 90°, ściany pionowe z grubością, drzwi, tabliczki, plakaty „UJD Sesja Zimowa 2026”).
-- [x] Meble i rekwizyty (`Props`): ławki, biurka, szafki, krzesła obrotowe, automat z kawą, kubek, plama kawy, notatki, ściągi, kosze.
+- [x] Kafelki UJD (podłoga 2×2 `32x32`, dwukafelkowa ściana frontowa 90° `tile_wall_front` + `tile_wall_front_top` `38 px`, smukłe ściany pionowe `20 px`, 4 czyste narożniki `tl/tr/bl/br`, drzwi `40x56`, tablica ogłoszeń `38x30`, `Tileset_UJD_64.png` `640x64` `10x1`).
+- [x] Meble i rekwizyty (`Props`) skalibrowane do kotwicy Studenta `H = 48 px` na wzorcu `key_image_style_reference.jpg`: ławka (`64x40`, rys. `62x30`), niebieski automat 3/4 (`48x64`, rys. `40x58`), niebieska szafka 3/4 (`48x64`, rys. `39x55`), kubek/notatki/ściąga (`24x24`, rys. `15–16 px`), plamy kawy (`128x96`, prefab `0.85`).
 - [x] Automatyczna budowa `2D Simple Directional Blend Trees` i kontrolerów `Animator` (`Student`, `LecturerPatrol`, `LecturerStrict`, `DeanBoss` + `StudentAnimatorView.cs`).
 - [ ] Systemy cząsteczkowe: para znad kawy, rozbryzg kubka, drobiny papieru, efekt przedawkowania/stresu.
 - [ ] Efekty dźwiękowe z ElevenLabs MCP (kroki, rzut i tłuczenie kubka, poślizg, alarm wykrycia, wydanie kawy z automatu, wpis oceny, zebranie notatki/ściągi).
